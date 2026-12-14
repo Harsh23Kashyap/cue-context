@@ -1,0 +1,17 @@
+# Cue Attribution: finite decision study
+
+Frozen before generating outcomes. The primary paper has been read in full; the design is source-informed, not outcome-blind to the literature. This is an authored decision model extending the review's discussion of confounding, temporal/source attribution and precision–recall choices. It does not reproduce a human study or claim a novel HRI algorithm.
+
+Question: When a reaction can concern another event, what does immediate failure attribution cost relative to asking for explicit confirmation?
+
+Population: a full factorial finite set of hypothetical probabilistic worlds, with failure prevalence p in {0.01,0.05,0.2,0.5}; reaction sensitivity s in {0.6,0.8,0.95}; reaction specificity t in {0.6,0.8,0.95}; probability q that the reaction concerns the robot in {0.25,0.5,0.75,1}; unrelated-event reaction probability u in {0.1,0.5,0.9}; clarification accuracy a in {0.7,0.9,1}; false-positive loss F in {1,5}; missed-failure loss M in {1,5}; clarification cost C in {0.01,0.1,0.5}. These are assumptions, not estimates of people. No dataset, participant or inferred emotion is used.
+
+Observe binary reaction R. Given failure Y=1, Pr(R=1)=q*s+(1-q)*u. Given Y=0, Pr(R=1)=q*(1-t)+(1-q)*u. Clarification answer Z equals Y with probability a, conditionally independent of R given Y. This last assumption is strong and must appear in the application.
+
+Policies: (1) cue-as-verdict: report failure iff R; (2) calibrated immediate: use exact posterior Pr(Y=1|R), choose failure iff posterior*M >= (1-posterior)*F; (3) always clarify: observe Z then select the Bayes action; (4) adaptive clarification: compare immediate minimum expected loss with C plus expected minimum posterior loss after Z for each R; clarify only when strictly lower. Exact ties retain immediate action. All policies use the same known generative parameters; adaptive policy receives no superior calibration. Policies 2–4 are oracle controls, not deployable learned models.
+
+Primary outcome: exact expected total loss (FP*F + FN*M + clarification_rate*C), paired adaptive minus calibrated immediate over the entire finite grid. Secondary: FP/FN probability, clarification rate, number of strict gains/ties/losses and dependence on costs/accuracy. Report all worlds, no favorable subset selection and no confidence interval for this deterministic grid. Adaptive no-worse loss is a consequence of its specified action set, not empirical discovery. Quantify where clarification has no value and where its burden defeats its benefit.
+
+Independent validation: runner enumerates all Y,R,Z joint outcomes with Fraction arithmetic and explicit policy actions. Checker independently computes each policy risk through conditional Bayes risk formulas, validates total probabilities and all four policy outputs. Save full grid and aggregate before UI work; freeze their hashes. Fresh rerun must reproduce byte-for-byte. Include limiting cases q=1 and a=1; UI must reject out-of-range values and distinguish unknown real-world parameters from chosen assumptions.
+
+Application: a local scenario desk, source-attribution diagram, posterior decision curve and cost comparison, with explicit assumption controls, finite motion and downloadable scenario receipt. No camera, microphone, biometric upload or automatic human labeling. A real deployment needs measured calibration, consent, causal/context checks and clarification reliability; the model does not establish any of those.

@@ -1,0 +1,25 @@
+{
+  "faculty": "Wendy Ju",
+  "faculty_source": "https://infosci.cornell.edu/people/wendy-ju",
+  "paper": "https://arxiv.org/abs/2301.11972v2",
+  "title": "Using Social Cues to Recognize Task Failures for HRI: Overview, State-of-the-Art, and Future Directions",
+  "version": "v2 29 May 2024",
+  "pdf_sha256": "d13e5ac663af2a9e17e241cf2e1270e23582b43dc8b364e63897a63253290ee0",
+  "pdf_bytes": 1113910,
+  "reading": {
+    "layout_lines": 1146,
+    "coverage": "1-1146 including references, read in bounded chunks",
+    "pages": 25
+  },
+  "source_limits": [
+    "Review and research agenda, not a new benchmark to reproduce",
+    "Restricted BAD facial-video dataset not acquired or requested",
+    "No real human signals, inferred emotions or robot deployment used"
+  ],
+  "research_links": {
+    "cue_confounding": "section 2.2-2.3",
+    "source_attribution_and_temporal_context": "section 5.2.2",
+    "precision_recall_and_real_time": "section 4.4",
+    "privacy": "section 5.2.1"
+  }
+}

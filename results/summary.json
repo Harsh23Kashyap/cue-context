@@ -1,0 +1,10 @@
+{
+  "worlds": 15552,
+  "adaptive_vs_immediate": {
+    "strict_gains": 7032,
+    "ties": 8520,
+    "losses": 0,
+    "mean_loss_delta": "-820654679/6220800000"
+  },
+  "interpretation": "Finite authored oracle model. Non-inferiority follows from the adaptive action set. No human accuracy or deployment benefit established."
+}
